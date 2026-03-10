@@ -14,10 +14,12 @@
         :root {
             --primary-color: #00f0b5;
             --background-color: #121212;
+            --header-bg-scrolled: #181818;
             --text-color: #ffffff;
             --secondary-text-color: #b3b3b3;
             --card-background: #1a1a1a;
             --border-color: #2a2a2a;
+            --header-height: 85px; /* Define header height as a variable */
         }
 
         /* --- Global Resets & Basic Styling --- */
@@ -36,6 +38,11 @@
             background-color: var(--background-color);
             color: var(--text-color);
             overflow-x: hidden;
+        }
+
+        /* Prevent body scroll when mobile menu is open */
+        .no-scroll {
+            overflow: hidden;
         }
 
         .container {
@@ -73,25 +80,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
-            position: absolute;
+            padding: 0 5%;
+            position: fixed;
             width: 100%;
             top: 0;
             left: 0;
-            z-index: 100;
-            padding-left: 5%;
-            padding-right: 5%;
+            z-index: 1000;
+            height: var(--header-height);
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .header.scrolled {
+            background-color: var(--header-bg-scrolled);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .logo-container {
             display: flex;
             align-items: center;
             gap: 15px;
+            text-decoration: none;
         }
         
         .logo-container img {
             height: 40px;
-            filter: brightness(0) invert(1); /* Makes the logo white */
+            filter: brightness(0) invert(1);
         }
 
         .logo-text h1 {
@@ -151,19 +164,44 @@
         }
 
         .contact-button {
-            background-color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #0c6855;
             color: var(--background-color);
             padding: 12px 24px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 240, 181, 0.2);
+        }
+        
+        .contact-button i {
+            font-size: 1.2rem;
         }
 
+
         .contact-button:hover {
-            background-color: #fff;
-            color: #000;
             transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 240, 181, 0.3);
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger i {
+            font-size: 2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .hamburger:hover i {
+            color: var(--primary-color);
         }
 
         /* --- Hero / Landing Section --- */
@@ -174,8 +212,10 @@
             background-position: center;
             display: flex;
             align-items: center;
+            justify-content: center;
             text-align: center;
             position: relative;
+            padding-top: var(--header-height); /* Padding for content */
         }
         
         .hero-section::before {
@@ -204,7 +244,7 @@
             font-size: 1.2rem;
             color: var(--secondary-text-color);
             max-width: 600px;
-            margin: 0 auto 2rem auto;
+            margin: 0 auto 2.5rem auto;
         }
 
         /* --- Why Choose Us Section --- */
@@ -225,12 +265,13 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 2.5rem 2rem;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .feature-card:hover {
             transform: translateY(-10px);
             border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 240, 181, 0.1);
         }
 
         .feature-card .icon {
@@ -272,11 +313,17 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
             overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .map-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
         
         .map-container {
             position: relative;
-            padding-top: 75%; /* 4:3 Aspect Ratio for map */
+            padding-top: 75%;
             overflow: hidden;
         }
         
@@ -293,17 +340,16 @@
             position: absolute;
             top: 1rem;
             right: 1rem;
-            background-color: rgba(0, 0, 0, 0.6);
-            color: var(--text-color);
-            padding: 5px 10px;
+            color: var(--background-color);
+            padding: 5px 12px;
             border-radius: 5px;
             font-size: 0.8rem;
             font-weight: 600;
             z-index: 10;
         }
         
-        .map-tag.main { background-color: var(--primary-color); color: var(--background-color); }
-        .map-tag.special { background-color: #8A2BE2; } /* A different color for specialized */
+        .map-tag.main { background-color: var(--primary-color); }
+        .map-tag.special { background-color: #a359ff; color: var(--text-color); }
 
         .map-info {
             padding: 1.5rem;
@@ -392,13 +438,14 @@
             border-radius: 5px;
             text-decoration: none;
             font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
             display: inline-block;
         }
 
         .inquire-btn:hover {
             background-color: #00d0a5;
             transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 240, 181, 0.2);
         }
 
         .franchise-image-container {
@@ -443,80 +490,164 @@
 
         /* --- Footer --- */
         .footer {
-            background-color: #0a0a0a;
-            padding: 5rem 0 2.5rem 0;
+            background-color: #101010;
+            padding: 5rem 0;
         }
 
         .footer-container {
             display: grid;
             grid-template-columns: 2fr 1fr 1.5fr;
             gap: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-about .logo-text {
+            margin-bottom: 1.5rem;
         }
         
-        .footer-about .logo-container { margin-bottom: 1rem; }
-        .footer-about p { color: var(--secondary-text-color); margin-bottom: 1.5rem; line-height: 1.7; }
-        .footer-about .social-icon { color: var(--text-color); font-size: 1.5rem; text-decoration: none; transition: color 0.3s ease; }
-        .footer-about .social-icon:hover { color: var(--primary-color); }
+        .footer-about .logo-text h1 {
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .footer-about p {
+            color: var(--secondary-text-color);
+            line-height: 1.8;
+            max-width: 380px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #222;
+            border: 1px solid #333;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
         
-        .footer-column h3 { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600; }
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 1rem; }
-        .footer-links a { color: var(--secondary-text-color); text-decoration: none; transition: color 0.3s ease; }
-        .footer-links a:hover { color: var(--primary-color); }
-        .footer-contact p { margin-bottom: 1rem; color: var(--secondary-text-color); }
-        .footer-contact strong { color: var(--text-color); }
+        .footer-social-icon:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--background-color);
+        }
+        
+        .footer-column h3 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-color);
+        }
+
+        .footer-contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact-item h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-contact-item p {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .footer-contact-item p.phone {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .footer-divider {
+            border: none;
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 0;
+        }
 
         .copyright {
             text-align: center;
-            padding-top: 2.5rem; /* Adjusted */
-            border-top: 1px solid var(--border-color);
-            margin-top: 3rem; /* Adjusted */
             color: #888;
             font-size: 0.9rem;
+            padding-top: 2.5rem;
         }
-
-        /* --- Floating Social/Contact Icons --- */
-        .floating-icons {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 1000;
-        }
-        
-        .floating-icons a {
-            color: #fff;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            font-size: 1.5rem;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        
-        .floating-icons a:nth-child(1) { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .floating-icons a:nth-child(2) { background-color: #25d366; }
-        .floating-icons a:nth-child(3) { background-color: var(--primary-color); color: var(--background-color); }
-        .floating-icons a:hover { transform: scale(1.1); opacity: 0.9; }
 
         /* --- Responsive Design --- */
         @media (max-width: 992px) {
-            .nav-links { display: none; } /* On a real project, this would be replaced by a mobile menu button */
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100%;
+                background-color: var(--background-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+
+            .nav-links .contact-button {
+                font-size: 1.2rem;
+            }
+            
             .franchise-section { flex-direction: column; }
             .hero-content h1 { font-size: 3.5rem; }
             .section-title { font-size: 2.5rem; }
         }
 
         @media (max-width: 768px) {
-            .footer-container { grid-template-columns: 1fr; }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
             .franchise-features { grid-template-columns: 1fr; }
-            .successful-branches { left: 10px; }
+            .successful-branches { left: 10px; right: 10px; }
         }
         
         @media (max-width: 576px) {
@@ -524,30 +655,96 @@
             .section-title { font-size: 2rem; }
             .franchise-content h2 { font-size: 2rem; }
         }
+        /* Container positioning */
+.floating-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Space between buttons */
+  z-index: 1000;
+}
 
+/* Base button styles */
+.floating-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  font-size: 28px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Specific Colors/Gradients based on your image */
+.instagram {
+  background: radial-gradient(circle at 30% 30%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  /* If you want the exact deep red/pink from your image: */
+  background: radial-gradient(circle, #ff3b3b 0%, #8b0000 100%);
+}
+
+.whatsapp {
+  background-color: #25D366; /* WhatsApp Green */
+}
+
+.telphone {
+  background-color: #128C7E; /* Teal/Phone Green */
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+  .floating-container {
+    bottom: 20px;
+    right: 20px;
+    gap: 10px;
+  }
+  
+  .floating-button {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+}
     </style>
 </head>
 <body>
 
     <!-- Header Section -->
-    <header class="header">
-        <div class="logo-container">
-            <!-- Placeholder Logo -->
+    <header class="header" id="header">
+        <a href="#home" class="logo-container" aria-label="Go to Homepage">
             <img src="logo.png" alt="Fitness Logo">
             <div class="logo-text">
                 <h1>PREMIUM FITNESS</h1>
                 <span>GYM & SPA</span>
             </div>
-        </div>
-        <nav class="nav-links">
+        </a>
+
+        <nav class="nav-links" id="nav-links">
             <a href="#home">HOME</a>
             <a href="#features">FEATURES</a>
             <a href="#branches">BRANCHES</a>
             <a href="#franchise">FRANCHISE</a>
             <a href="#contact">CONTACT</a>
-            <a href="#" class="icon-link"><i class="ri-instagram-line"></i></a>
-            <a href="#" class="contact-button">8146355597</a>
+            <a href="#" class="icon-link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="tel:8146355597" class="contact-button">
+                <i class="ri-phone-fill"></i> 8146355597
+            </a>
         </nav>
+
+        <div class="hamburger" id="hamburger">
+            <i class="ri-menu-line" id="hamburger-open" aria-label="Open menu"></i>
+            <i class="ri-close-line" id="hamburger-close" style="display: none;" aria-label="Close menu"></i>
+        </div>
     </header>
 
     <main>
@@ -597,7 +794,7 @@
                 <div class="map-card">
                     <div class="map-container">
                         <span class="map-tag main">MAIN BRANCH</span>
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rishinagar (Main Branch) Map"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rishinagar (Main Branch) Map"></iframe>
                     </div>
                     <div class="map-info">
                         <h3>RISHINAGAR (MAIN BRANCH)</h3>
@@ -619,7 +816,7 @@
                 </div>
                 <div class="map-card">
                     <div class="map-container">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.2!2d75.816583!3d30.919669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a834bddc983d5%3A0x5b19918a9eaadcc3!2sPREMIUM%20FITNESS%20GYM!5e0!3m2!1sen!2sin!4v1709280000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Haibowal Kalan Map"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.2!2d75.816583!3d30.919669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a834bddc983d5%3A0x5b19918a9eaadcc3!2sPREMIUM%20FITNESS%20GYM!5e0!3m2!1sen!2sin!4v1709280000000!5m2!1sen!2sin" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Haibowal Kalan Map"></iframe>
                     </div>
                      <div class="map-info">
                         <h3>HAIBOWAL KALAN</h3>
@@ -642,7 +839,7 @@
                 <div class="map-card">
                     <div class="map-container">
                         <span class="map-tag special">SPECIALISED</span>
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pilates Studios Map"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pilates Studios Map"></iframe>
                     </div>
                      <div class="map-info">
                         <h3>PILATES STUDIOS</h3>
@@ -701,7 +898,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="#" class="inquire-btn">Inquire for Franchise</a>
+                <a href="#contact" class="inquire-btn">Inquire for Franchise</a>
             </div>
             <div class="franchise-image-container">
                 <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Interior of a modern gym">
@@ -718,46 +915,92 @@
 
     <!-- Footer Section -->
     <footer id="contact" class="footer">
-        <div class="container footer-container">
-            <div class="footer-about">
-                <div class="logo-container">
-                     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNMjAuNDg1IDUuOTI5TDE4LjA3MSA4LjM0M2ExIDAgMCAxLTEuNDE0IDBMMTQgNS43NTd2Mi44MjlhMSA1IDAgMCAxLTEgMWgtM2ExIDEgMCAwIDEtMS0xdi0zYTggOCAwIDEgMSAxNiAwdi0xYTggOCAwIDAgMC00LjkyOS03LjE1N2wxLjQxNC0xLjQxNGE5Ljk4NyA5Ljk4NyAwIDAgMSAzLjUxNSAxMS4wNzF6TTQgMTJoMi41ODZMMTAgOC41ODZWNmExIDEgMCAwIDEgMiAwVjQuNTg2YTEgMSAwIDAgMS0uMjkyLS43MDdBMiAyIDAgMCAwIDEwIDJjLTEuMDk0LS4wMjYtMi4xNDMuNzYtMi4xNDMgMS44NTd2My4xMDhMMS45MjkgMTIuODk0YTEgMSAwIDAgMCAxLjQxNCAxLjQxNEw2IDEyLjQxNFYxOGExIDEgMCAwIDEgMiAwaC0xLjQxNEwxMCAyMS40MTRhMSAxIDAgMCAxLTEuNDE0IDEuNDE0bC02LjQwMy02LjQwM2ExIDEgMCAwIDEgMC0xLjQxNHoiLz48L3N2Zz4=" alt="Fitness Logo">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
                     <div class="logo-text">
                         <h1>PREMIUM FITNESS</h1>
                         <span>GYM & SPA</span>
                     </div>
+                    <p>Your journey to a healthier, stronger you starts here in Rishinagar. Premium equipment, expert guidance, and a supportive community.</p>
+                    <a href="#" class="footer-social-icon" aria-label="Instagram">
+                        <i class="ri-instagram-line"></i>
+                    </a>
                 </div>
-                <p>Your journey to a healthier, stronger you starts here. Premium equipment, expert guidance, and a supportive community await you.</p>
-                <a href="#" class="social-icon"><i class="ri-instagram-line"></i></a>
-            </div>
-            <div class="footer-column">
-                <h3>QUICK LINKS</h3>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#branches">Branches</a></li>
-                    <li><a href="#franchise">Franchise</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>CONTACT US</h3>
-                <div class="footer-contact">
-                    <p><strong>ADDRESS:</strong><br>SCO-7&7 Square, Main Market, Rishinagar, Ludhiana</p>
-                    <p><strong>PHONE:</strong><br>8146355597</p>
+                <div class="footer-column">
+                    <h3>QUICK LINKS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">HOME</a></li>
+                        <li><a href="#features">FEATURES</a></li>
+                        <li><a href="#branches">BRANCHES</a></li>
+                        <li><a href="#franchise">FRANCHISE</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTACT US</h3>
+                    <div class="footer-contact-item">
+                        <h4>ADDRESS</h4>
+                        <p>SCO-7,8 7 Square, Main Market, Rishinagar, Ludhiana</p>
+                    </div>
+                    <div class="footer-contact-item">
+                        <h4>PHONE</h4>
+                        <p class="phone">8146355597</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="copyright container">
-            <p>&copy; 2026 Premium Fitness Gym. All rights reserved.</p>
+            <hr class="footer-divider">
+            <p class="copyright">&copy; 2026 Premium Fitness Gym. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Floating Contact Icons -->
-    <div class="floating-icons">
-        <a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
-        <a href="#" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
-        <a href="#" aria-label="Call Us"><i class="ri-phone-line"></i></a>
-    </div>
+    <div class="floating-container">
+  <a href="https://www.instagram.com/premiumfitnessgymindia?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="floating-button instagram" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://wa.me/918146355597" class="floating-button whatsapp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a href="tel:8146355597" class="floating-button telphone">
+    <i class="fas fa-phone-alt"></i>
+  </a>
+</div>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- JavaScript for Dynamic Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('header');
+            const navLinks = document.getElementById('nav-links');
+            const hamburger = document.getElementById('hamburger');
+            const openIcon = document.getElementById('hamburger-open');
+            const closeIcon = document.getElementById('hamburger-close');
+
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+
+            const toggleMenu = () => {
+                const isOpen = navLinks.classList.toggle('active');
+                document.body.classList.toggle('no-scroll', isOpen);
+                openIcon.style.display = isOpen ? 'none' : 'block';
+                closeIcon.style.display = isOpen ? 'block' : 'none';
+            };
+            hamburger.addEventListener('click', toggleMenu);
+
+            document.querySelectorAll('#nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
