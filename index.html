@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Fitness - Gym & Spa</title>
+    <!-- Remixicon for icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+    <style>
+        /* --- Google Fonts Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+        /* --- CSS Variables for easy theme management --- */
+        :root {
+            --primary-color: #00f0b5;
+            --background-color: #121212;
+            --text-color: #ffffff;
+            --secondary-text-color: #b3b3b3;
+            --card-background: #1a1a1a;
+            --border-color: #2a2a2a;
+        }
+
+        /* --- Global Resets & Basic Styling --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-subtitle {
+            color: var(--primary-color);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-title .highlight {
+            color: var(--primary-color);
+        }
+
+        /* --- Header / Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container img {
+            height: 40px;
+            filter: brightness(0) invert(1); /* Makes the logo white */
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--text-color);
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links a:not(.contact-button)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links .icon-link {
+            font-size: 1.2rem;
+        }
+        
+        .nav-links .icon-link:hover::after {
+            width: 0;
+        }
+
+        .contact-button {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .contact-button:hover {
+            background-color: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* --- Hero / Landing Section --- */
+        .hero-section {
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-text-color);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- Why Choose Us Section --- */
+        .why-choose-us-section {
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .feature-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: var(--secondary-text-color);
+            line-height: 1.6;
+        }
+        
+        /* --- Branches Section (with Maps) --- */
+        .branches-map-section {
+            text-align: center;
+        }
+
+        .branches-map-section .section-description {
+            max-width: 600px;
+            margin: -1rem auto 3rem auto;
+            color: var(--secondary-text-color);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .map-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container {
+            position: relative;
+            padding-top: 75%; /* 4:3 Aspect Ratio for map */
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .map-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: var(--text-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .map-tag.main { background-color: var(--primary-color); color: var(--background-color); }
+        .map-tag.special { background-color: #8A2BE2; } /* A different color for specialized */
+
+        .map-info {
+            padding: 1.5rem;
+            text-align: left;
+        }
+        
+        .map-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item .icon {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 3px;
+        }
+        
+        .info-item .info-text h4 {
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-item .info-text p {
+            color: var(--secondary-text-color);
+        }
+
+        /* --- Franchise Section --- */
+        .franchise-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .franchise-content { flex: 1; }
+
+        .franchise-content p {
+            color: var(--secondary-text-color);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .franchise-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-item .icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--secondary-text-color);
+            line-height: 1.5;
+        }
+        
+        .inquire-btn {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .inquire-btn:hover {
+            background-color: #00d0a5;
+            transform: scale(1.05);
+        }
+
+        .franchise-image-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        .franchise-image-container img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .successful-branches {
+            position: absolute;
+            bottom: 20px;
+            left: -30px;
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .successful-branches .count {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .successful-branches .text h4 { font-size: 1.1rem; }
+        .successful-branches .text p { color: var(--secondary-text-color); font-size: 0.9rem; }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #0a0a0a;
+            padding: 5rem 0 2.5rem 0;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 3rem;
+        }
+        
+        .footer-about .logo-container { margin-bottom: 1rem; }
+        .footer-about p { color: var(--secondary-text-color); margin-bottom: 1.5rem; line-height: 1.7; }
+        .footer-about .social-icon { color: var(--text-color); font-size: 1.5rem; text-decoration: none; transition: color 0.3s ease; }
+        .footer-about .social-icon:hover { color: var(--primary-color); }
+        
+        .footer-column h3 { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 1rem; }
+        .footer-links a { color: var(--secondary-text-color); text-decoration: none; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--primary-color); }
+        .footer-contact p { margin-bottom: 1rem; color: var(--secondary-text-color); }
+        .footer-contact strong { color: var(--text-color); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem; /* Adjusted */
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem; /* Adjusted */
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* --- Floating Social/Contact Icons --- */
+        .floating-icons {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .floating-icons a {
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .floating-icons a:nth-child(1) { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .floating-icons a:nth-child(2) { background-color: #25d366; }
+        .floating-icons a:nth-child(3) { background-color: var(--primary-color); color: var(--background-color); }
+        .floating-icons a:hover { transform: scale(1.1); opacity: 0.9; }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .nav-links { display: none; } /* On a real project, this would be replaced by a mobile menu button */
+            .franchise-section { flex-direction: column; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container { grid-template-columns: 1fr; }
+            .franchise-features { grid-template-columns: 1fr; }
+            .successful-branches { left: 10px; }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2rem; }
+            .franchise-content h2 { font-size: 2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo-container">
+            <!-- Placeholder Logo -->
+            <img src="logo.png" alt="Fitness Logo">
+            <div class="logo-text">
+                <h1>PREMIUM FITNESS</h1>
+                <span>GYM & SPA</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#features">FEATURES</a>
+            <a href="#branches">BRANCHES</a>
+            <a href="#franchise">FRANCHISE</a>
+            <a href="#contact">CONTACT</a>
+            <a href="#" class="icon-link"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="contact-button">8146355597</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Home Landing Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content container">
+                <h1 class="section-title">SCULPT YOUR STRENGTH, <br>DEFINE YOUR <span class="highlight">DESTINY</span></h1>
+                <p>Welcome to Premium Fitness, where your journey to a healthier, stronger you begins. Experience state-of-the-art equipment, expert guidance, and a motivating community.</p>
+                <a href="#branches" class="inquire-btn">Find Your Branch</a>
+            </div>
+        </section>
+
+        <!-- 2. Why Choose Us Section -->
+        <section id="features" class="why-choose-us-section container">
+            <h3 class="section-subtitle">WHY CHOOSE US</h3>
+            <h2 class="section-title">WE PUSH YOUR LIMITS</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon"><i class="ri-cpu-line"></i></div>
+                    <h3>MODERN EQUIPMENT</h3>
+                    <p>State-of-the-art machinery for every muscle group, ensuring effective and safe workouts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="ri-user-star-line"></i></div>
+                    <h3>EXPERT TRAINERS</h3>
+                    <p>Our certified professionals are dedicated to guiding you on your personal fitness journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="ri-leaf-line"></i></div>
+                    <h3>PREMIUM AMBIENCE</h3>
+                    <p>A clean, energetic, and highly motivating environment designed to keep you focused.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="ri-time-line"></i></div>
+                    <h3>FLEXIBLE TIMINGS</h3>
+                    <p>We are open early and close late, making it easy to fit a workout into your busy schedule.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. Visit Our Branches Section -->
+        <section id="branches" class="branches-map-section container">
+            <h3 class="section-subtitle">OUR LOCATIONS</h3>
+            <h2 class="section-title">VISIT OUR BRANCHES</h2>
+            <p class="section-description">Find the nearest Premium Fitness Gym and start your transformation journey today. We're growing rapidly across Ludhiana with world-class facilities.</p>
+            <div class="map-grid">
+                <div class="map-card">
+                    <div class="map-container">
+                        <span class="map-tag main">MAIN BRANCH</span>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rishinagar (Main Branch) Map"></iframe>
+                    </div>
+                    <div class="map-info">
+                        <h3>RISHINAGAR (MAIN BRANCH)</h3>
+                        <div class="info-item">
+                            <i class="ri-map-pin-line icon"></i>
+                            <div class="info-text">
+                                <h4>LOCATION</h4>
+                                <p>SCO-7&7 Square, Main Market, Rishinagar, Ludhiana (UG, 1st, 2nd & 8th Floor)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="ri-phone-line icon"></i>
+                            <div class="info-text">
+                                <h4>CONTACT</h4>
+                                <p>8146355597</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-card">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.2!2d75.816583!3d30.919669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a834bddc983d5%3A0x5b19918a9eaadcc3!2sPREMIUM%20FITNESS%20GYM!5e0!3m2!1sen!2sin!4v1709280000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Haibowal Kalan Map"></iframe>
+                    </div>
+                     <div class="map-info">
+                        <h3>HAIBOWAL KALAN</h3>
+                         <div class="info-item">
+                            <i class="ri-map-pin-line icon"></i>
+                            <div class="info-text">
+                                <h4>LOCATION</h4>
+                                <p>1st & 2nd Floor, P Square, Near Bhuri Wala Gurudwara, Haibowal Kalan, Ludhiana</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="ri-phone-line icon"></i>
+                            <div class="info-text">
+                                <h4>CONTACT</h4>
+                                <p>6280255507</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-card">
+                    <div class="map-container">
+                        <span class="map-tag special">SPECIALISED</span>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6!2d75.8!3d30.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM3DCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin&amp;q=SCO-7,8+7+Square,+Main+Market,+Rishi+Nagar,+Ludhiana" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pilates Studios Map"></iframe>
+                    </div>
+                     <div class="map-info">
+                        <h3>PILATES STUDIOS</h3>
+                         <div class="info-item">
+                            <i class="ri-map-pin-line icon"></i>
+                            <div class="info-text">
+                                <h4>LOCATION</h4>
+                                <p>SCO-7&7 Square, Main Market, Rishinagar, Ludhiana (UG, 1st, 2nd & 8th Floor)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="ri-phone-line icon"></i>
+                            <div class="info-text">
+                                <h4>CONTACT</h4>
+                                <p>8146355597</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <!-- 4. Franchise Section -->
+         <section id="franchise" class="franchise-section container">
+            <div class="franchise-content">
+                <h3 class="section-subtitle">PARTNER WITH US</h3>
+                <h2 class="section-title">START YOUR OWN <span class="highlight">PREMIUM FITNESS</span></h2>
+                <p>We are looking for passionate entrepreneurs to join our growing family. With our expertise and your ambition, we can build the next big fitness destination in your city.</p>
+                <div class="franchise-features">
+                    <div class="feature-item">
+                        <div class="icon"><i class="ri-line-chart-line"></i></div>
+                        <div>
+                            <h4>PROVEN BUSINESS MODEL</h4>
+                            <p>Join a successful brand with a track record of growth and profitability.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="ri-group-line"></i></div>
+                        <div>
+                            <h4>OPERATIONAL SUPPORT</h4>
+                            <p>Get comprehensive training, marketing support, and operational guidance.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="ri-award-line"></i></div>
+                        <div>
+                            <h4>PREMIUM BRAND IDENTITY</h4>
+                            <p>Leverage our established brand name and premium gym aesthetics.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="ri-shield-check-line"></i></div>
+                        <div>
+                            <h4>LOW RISK, HIGH RETURN</h4>
+                            <p>Invest in a recession-proof industry with a growing health-conscious population.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="inquire-btn">Inquire for Franchise</a>
+            </div>
+            <div class="franchise-image-container">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Interior of a modern gym">
+                <div class="successful-branches">
+                    <div class="count">2+</div>
+                    <div class="text">
+                        <h4>Successful Branches</h4>
+                        <p>Growing rapidly across Ludhiana</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="contact" class="footer">
+        <div class="container footer-container">
+            <div class="footer-about">
+                <div class="logo-container">
+                     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNMjAuNDg1IDUuOTI5TDE4LjA3MSA4LjM0M2ExIDAgMCAxLTEuNDE0IDBMMTQgNS43NTd2Mi44MjlhMSA1IDAgMCAxLTEgMWgtM2ExIDEgMCAwIDEtMS0xdi0zYTggOCAwIDEgMSAxNiAwdi0xYTggOCAwIDAgMC00LjkyOS03LjE1N2wxLjQxNC0xLjQxNGE5Ljk4NyA5Ljk4NyAwIDAgMSAzLjUxNSAxMS4wNzF6TTQgMTJoMi41ODZMMTAgOC41ODZWNmExIDEgMCAwIDEgMiAwVjQuNTg2YTEgMSAwIDAgMS0uMjkyLS43MDdBMiAyIDAgMCAwIDEwIDJjLTEuMDk0LS4wMjYtMi4xNDMuNzYtMi4xNDMgMS44NTd2My4xMDhMMS45MjkgMTIuODk0YTEgMSAwIDAgMCAxLjQxNCAxLjQxNEw2IDEyLjQxNFYxOGExIDEgMCAwIDEgMiAwaC0xLjQxNEwxMCAyMS40MTRhMSAxIDAgMCAxLTEuNDE0IDEuNDE0bC02LjQwMy02LjQwM2ExIDEgMCAwIDEgMC0xLjQxNHoiLz48L3N2Zz4=" alt="Fitness Logo">
+                    <div class="logo-text">
+                        <h1>PREMIUM FITNESS</h1>
+                        <span>GYM & SPA</span>
+                    </div>
+                </div>
+                <p>Your journey to a healthier, stronger you starts here. Premium equipment, expert guidance, and a supportive community await you.</p>
+                <a href="#" class="social-icon"><i class="ri-instagram-line"></i></a>
+            </div>
+            <div class="footer-column">
+                <h3>QUICK LINKS</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#branches">Branches</a></li>
+                    <li><a href="#franchise">Franchise</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>CONTACT US</h3>
+                <div class="footer-contact">
+                    <p><strong>ADDRESS:</strong><br>SCO-7&7 Square, Main Market, Rishinagar, Ludhiana</p>
+                    <p><strong>PHONE:</strong><br>8146355597</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright container">
+            <p>&copy; 2026 Premium Fitness Gym. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Icons -->
+    <div class="floating-icons">
+        <a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+        <a href="#" aria-label="Call Us"><i class="ri-phone-line"></i></a>
+    </div>
+
+</body>
+</html>
